@@ -1,96 +1,56 @@
+public class Player extends GameObject {
+    private String name;
+    private int health;
 
-package udg;
-
- class Player {
-private String name = "Player";
-
-private int x, y;
-private int width, height;
-private int health;
-
-public Player(String name, int x, int y, int width, int height, int health) {
-    setName(name);
-    this.x = x;
-    this.y = y;
-    this.width = width;
-    this.height = height;
-    setHealth(health);
-}
-
-
-
-public String getName() {
-	return name;
-}
-
-
-public int getX() {
-	return x;
-}
-
-public int getY() {
-	return y;
-}
-
-public int getWidth() {
-	return width;
-}
-
-public int getHeight() {
-	return height;
-}
-
-
-
-public int getHealth() {
-	return health;
-}
-
-
-
-
-public void setName(String name) {
-    if (name == null || name.trim().isEmpty()) {
-        System.out.println("Ime Igraca  ne smije biti prazno!");
-        return;
+    public Player(String name, int x, int y, Collidable collider, int health) {
+        super(x, y, collider);
+        setName(name);
+        setHealth(health);
     }
-    
-    String[] rijeci = name.trim().split("\\s+");
-    String novoIme = "";
-    for (int i = 0; i < rijeci.length; i++) {
-        String r = rijeci[i];
-        novoIme += r.substring(0, 1).toUpperCase() + r.substring(1);
-        if (i < rijeci.length - 1) {
-            novoIme += " ";
+
+    public String getName() {
+        return name;
+    }
+
+   
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Ime igrača ne smije biti prazno");
         }
+        String[] rijeci = name.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for (String r : rijeci) {
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
+            sb.append(Character.toUpperCase(r.charAt(0)));
+            sb.append(r.substring(1).toLowerCase());
+        }
+        this.name = sb.toString();
     }
-    this.name = novoIme;
-}
-public void setX(int x) {
-	this.x = x; 
-	 }
 
-public void setY(int y) {
-	this.y = y; 
-	} 
+    public int getHealth() {
+        return health;
+    }
 
-public void setWidth(int width) {
-	this.width = width; 
-	  }
-public void setHeight(int height) {
-	this.height = height; 
-	}
-public void setHealth(int health) {
-    if (health >= 0 && health <= 100) {
+    public void setHealth(int health) {
+        if (health < 0 || health > 100) {
+            throw new IllegalArgumentException("Health igrača mora biti između 0 i 100");
+        }
         this.health = health;
-    } else {
-        System.out.println("Health mora biti od 0 do 100");
     }
-}
 
-@Override
-public String toString() {
-    return "Player[" + name + "] @ (" + x + "," + y + ") " + width + "x" + height + " HP=" + health;
+    public boolean isDefeated() {
+        return health == 0;
+    }
 
-}
+    @Override
+    public String getDisplayName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
+        return "Player[" + name + "] @ (" + getX() + "," + getY() + ") HP=" + health;
+    }
 }
