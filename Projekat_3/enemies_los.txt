@@ -1,0 +1,2 @@
+tip,klasa,damage,health,x,y,oblik,dimenzije
+Goblin,melee,20,60,12,5,square,32,20
